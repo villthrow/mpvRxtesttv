@@ -33,17 +33,6 @@ object DeviceFormFactor {
     // Configuration.uiMode carries the same mode type as UiModeManager.currentModeType, but as a
     // local field read. The manager call is a binder IPC, and this runs while composing every list
     // card and on every player seekbar update.
-    val modeType = context.resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK
-    if (modeType == Configuration.UI_MODE_TYPE_TELEVISION) return true
-
-    cachedTelevisionFeature?.let { return it }
-    return synchronized(this) {
-      cachedTelevisionFeature ?: context.packageManager.let { packageManager ->
-        (
-          packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
-            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK_ONLY)
-        ).also { cachedTelevisionFeature = it }
-      }
-    }
+    return true
   }
 }
